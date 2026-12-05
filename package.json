@@ -1,0 +1,39 @@
+{
+  "name": "image-sharpness-scanner",
+  "version": "0.1.0",
+  "description": "Find soft, upscaled and blurry images in a build folder. Ranks every image by how much real detail it carries for its pixel size.",
+  "license": "Apache-2.0",
+  "author": "Kael Lintott",
+  "type": "module",
+  "bin": {
+    "image-sharpness-scanner": "bin/image-sharpness-scanner.mjs"
+  },
+  "main": "lib/sharpness.mjs",
+  "exports": {
+    ".": "./lib/sharpness.mjs",
+    "./files": "./lib/files.mjs"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "scripts": {
+    "example": "node example/generate.mjs && node bin/image-sharpness-scanner.mjs example/images --all",
+    "test": "node example/generate.mjs && node bin/image-sharpness-scanner.mjs example/images --all --json example/out/sharpness.json"
+  },
+  "keywords": [
+    "image",
+    "sharpness",
+    "blur",
+    "upscale",
+    "quality",
+    "cli",
+    "assets"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}
